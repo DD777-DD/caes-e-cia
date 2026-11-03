@@ -1,6 +1,12 @@
 (() => {
   'use strict';
-  const messages = {
+  const simoesFilho=document.body?.classList?.contains('simoes-page')||false;
+  const phone=simoesFilho?'5571981544651':'5571981866867';
+  const messages = simoesFilho?{
+    geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade de Simões Filho.',
+    produtos:'Olá! Gostaria de conhecer os produtos e serviços disponíveis na unidade de Simões Filho.',
+    visita:'Olá! Quero visitar a Cães & Cia de Simões Filho. Podem confirmar o horário e uma referência para chegar?'
+  }:{
     geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade do Caji.',
     banho:'Olá! Vi o serviço de banho e tosa no site da Cães & Cia e gostaria de mais informações.',
     consultorio:'Olá! Gostaria de saber mais sobre o atendimento veterinário aos sábados.',
@@ -13,7 +19,7 @@
   const sourceNote=[attribution.utm_source,attribution.utm_campaign].filter(Boolean).join(' / ');
   document.querySelectorAll('[data-wa]').forEach(link=>{
     const message=messages[link.dataset.wa]||messages.geral;
-    link.href='https://wa.me/5571981866867?'+new URLSearchParams({text:message+(sourceNote?'\nOrigem: '+sourceNote:'')}).toString();
+    link.href='https://wa.me/'+phone+'?'+new URLSearchParams({text:message+(sourceNote?'\nOrigem: '+sourceNote:'')}).toString();
   });
   const cfg=window.CAES_ANALYTICS||{};
   const ga=/^G-[A-Z0-9]{5,}$/.test(cfg.ga4Id||'')?cfg.ga4Id:'';
@@ -51,22 +57,22 @@
     }
     emit('page_view',{page_location:location.origin+location.pathname,source:attribution.utm_source||'direct_or_referral'});
   }
-  if(ga||pixel){
+  if((ga||pixel)&&banner&&settings){
     settings.hidden=false;
     const saved=storedConsent();
     if(saved==='granted')enable();else if(saved!=='denied')banner.hidden=false;
   }
-  document.getElementById('consent-accept').addEventListener('click',()=>{
+  document.getElementById('consent-accept')?.addEventListener('click',()=>{
     try{localStorage.setItem(consentKey,'granted');}catch{}
     banner.hidden=true;enable();settings.focus();
   });
-  document.getElementById('consent-deny').addEventListener('click',()=>{
+  document.getElementById('consent-deny')?.addEventListener('click',()=>{
     try{localStorage.setItem(consentKey,'denied');}catch{}
     // Recarrega após revogar para interromper bibliotecas já inicializadas.
     const reload=allowed;allowed=false;banner.hidden=true;
     if(reload)location.reload();else settings.focus();
   });
-  settings.addEventListener('click',()=>{banner.hidden=false;document.getElementById('consent-deny').focus();});
+  settings?.addEventListener('click',()=>{banner.hidden=false;document.getElementById('consent-deny')?.focus();});
   document.addEventListener('click',event=>{
     const link=event.target.closest('a');if(!link)return;
     if(link.dataset.wa)emit('whatsapp_click',{service:link.dataset.wa,placement:link.dataset.position||'unknown'});
