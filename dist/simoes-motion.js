@@ -1,107 +1,43 @@
-/* Movimento editorial da Unidade de Simões Filho. O conteúdo permanece funcional sem JavaScript. */
-(() => {
-  'use strict';
-  const gsap = window.gsap;
-  const ScrollTrigger = window.ScrollTrigger;
-  if (!gsap || !ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  const progress = document.createElement('span');
-  progress.className = 'motion-progress';
-  progress.setAttribute('aria-hidden', 'true');
-  document.body.append(progress);
-
-  const mm = gsap.matchMedia();
-  mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.set(progress, { scaleX: 0, transformOrigin: 'left center' });
-    gsap.to(progress, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: { start: 0, end: 'max', scrub: .35 }
-    });
-    const heroCopy = [
-      '.unit-hero .eyebrow',
-      '.unit-hero .hero-brand',
-      '.unit-hero h1',
-      '.unit-hero .lead',
-      '.unit-hero .actions'
-    ];
-
-    gsap.timeline({ defaults: { ease: 'power3.out' } })
-      .from('.header', { y: -26, opacity: 0, duration: .75 })
-      .from(heroCopy, { y: 42, opacity: 0, duration: .85, stagger: .09 }, '-=.45')
-      .from('.local-logo-stage', { x: 52, scale: .88, rotation: 4, opacity: 0, duration: 1.15 }, '-=.9')
-      .from('.local-badge', { scale: .65, rotation: -18, opacity: 0, duration: .8 }, '-=.55');
-
-    const logo = document.querySelector('.local-logo-stage img');
-    if (logo) {
-      let visible = false;
-      const float = gsap.to(logo, {
-        y: -12,
-        rotation: 1.8,
-        duration: 3.4,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        paused: true
-      });
-      const syncFloat = () => visible && !document.hidden ? float.play() : float.pause();
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        syncFloat();
-      }, { rootMargin: '15% 0px', threshold: .05 });
-      observer.observe(logo);
-      document.addEventListener('visibilitychange', syncFloat);
-    }
-
-    gsap.to('.local-logo-stage', {
-      yPercent: 9,
-      ease: 'none',
-      scrollTrigger: { trigger: '.unit-hero', start: 'top top', end: 'bottom top', scrub: 1.1 }
-    });
-
-    gsap.from('.unit-story-grid > div:first-child', {
-      x: -64, opacity: 0, duration: 1,
-      scrollTrigger: { trigger: '.unit-story', start: 'top 78%', once: true }
-    });
-    gsap.from('.unit-story-grid > div:last-child', {
-      x: 64, opacity: 0, duration: 1, delay: .08,
-      scrollTrigger: { trigger: '.unit-story', start: 'top 78%', once: true }
-    });
-
-    gsap.from('.unit-facts .section-top > *', {
-      y: 45, opacity: 0, duration: .9, stagger: .12,
-      scrollTrigger: { trigger: '.unit-facts', start: 'top 76%', once: true }
-    });
-    gsap.from('.facts-grid article', {
-      y: 76, scale: .9, opacity: 0, rotation: index => index === 1 ? 0 : index ? 2 : -2,
-      duration: 1.05, stagger: .14, ease: 'power3.out',
-      scrollTrigger: { trigger: '.facts-grid', start: 'top 82%', once: true }
-    });
-
-    gsap.from('.local-contact-grid > div:first-child', {
-      x: -58, opacity: 0, duration: 1,
-      scrollTrigger: { trigger: '.local-contact', start: 'top 78%', once: true }
-    });
-    gsap.from('.contact-panel', {
-      x: 62, y: 28, rotation: 2.5, opacity: 0, duration: 1.1, ease: 'power3.out',
-      scrollTrigger: { trigger: '.local-contact', start: 'top 78%', once: true }
-    });
-
-    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      document.querySelectorAll('.facts-grid article').forEach(card => {
-        card.addEventListener('pointermove', event => {
-          const rect = card.getBoundingClientRect();
-          const x = (event.clientX - rect.left) / rect.width - .5;
-          const y = (event.clientY - rect.top) / rect.height - .5;
-          gsap.to(card, { rotationY: x * 3.5, rotationX: -y * 3.5, y: -5, transformPerspective: 900, duration: .45, ease: 'power3.out', overwrite: 'auto' });
-        }, { passive: true });
-        card.addEventListener('pointerleave', () => {
-          gsap.to(card, { rotationY: 0, rotationX: 0, y: 0, duration: .65, ease: 'power3.out', overwrite: 'auto' });
-        });
-      });
-    }
-
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+/* Simões Filho: revelações editoriais, profundidade e informação em destaque. */
+window.CaesMotion?.register(({ gsap, on, ambient, reveal, magnet, fine }) => {
+  gsap.from('.unit-hero-grid > div:first-child > *', {
+    y: 34, opacity: 0, duration: .95, stagger: .09, ease: 'power3.out'
   });
-})();
+  gsap.from('.local-logo-stage img', { scale: .8, opacity: 0, duration: 1.2, delay: .15, ease: 'power3.out' });
+  gsap.from('.local-badge', { y: 24, opacity: 0, duration: .9, delay: .6, ease: 'power3.out' });
+  gsap.to('.local-logo-stage', {
+    yPercent: 10, opacity: .35, ease: 'none',
+    scrollTrigger: { trigger: '.local-logo-stage', start: 'center 30%', end: 'bottom top', scrub: .9 }
+  });
+  const stage = document.querySelector('.local-logo-stage');
+  if (stage) {
+    ambient(stage, gsap.to(stage.querySelector('img'), {
+      y: -9, rotation: 1.2, duration: 3.5, repeat: -1, yoyo: true, ease: 'sine.inOut'
+    }));
+  }
+  reveal('.unit-story-grid > div, .unit-facts .section-top > *, .local-contact-grid > div');
+  gsap.utils.toArray('.facts-grid article').forEach((card, index) => {
+    gsap.from(card, {
+      y: index === 0 ? 48 : 32, opacity: 0, scale: .96, duration: 1.1, ease: 'power3.out',
+      scrollTrigger: { trigger: card, start: 'top 90%', once: true }
+    });
+    gsap.fromTo(card.querySelector('svg'), { scale: .8, rotation: -5 }, {
+      scale: 1, rotation: 0, ease: 'none',
+      scrollTrigger: { trigger: card, start: 'top 95%', end: 'center 55%', scrub: .6 }
+    });
+    if (!fine) return;
+    const tiltX = gsap.quickTo(card, 'rotationX', { duration: .6, ease: 'power3.out' });
+    const tiltY = gsap.quickTo(card, 'rotationY', { duration: .6, ease: 'power3.out' });
+    gsap.set(card, { transformPerspective: 1200 });
+    on(card, 'pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      tiltX(-((event.clientY - rect.top) / rect.height - .5) * 3);
+      tiltY(((event.clientX - rect.left) / rect.width - .5) * 3);
+    }, { passive: true });
+    const rest = () => { tiltX(0); tiltY(0); };
+    on(card, 'pointerleave', rest);
+    on(card, 'focusout', rest);
+  });
+  magnet('.button');
+});
