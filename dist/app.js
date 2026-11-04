@@ -7,11 +7,11 @@
     produtos:'Olá! Gostaria de conhecer os produtos e serviços disponíveis na unidade de Simões Filho.',
     visita:'Olá! Quero visitar a Cães & Cia de Simões Filho. Podem confirmar o horário e uma referência para chegar?'
   }:{
-    geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade do Caji.',
+    geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade de Lauro de Freitas.',
     banho:'Olá! Vi o serviço de banho e tosa no site da Cães & Cia e gostaria de mais informações.',
     consultorio:'Olá! Gostaria de saber mais sobre o atendimento veterinário aos sábados.',
-    produtos:'Olá! Gostaria de conhecer os produtos e acessórios disponíveis na unidade do Caji.',
-    visita:'Olá! Quero visitar a Cães & Cia do Caji. Podem me informar o horário e uma referência para chegar?'
+    produtos:'Olá! Gostaria de conhecer os produtos e acessórios disponíveis na unidade de Lauro de Freitas.',
+    visita:'Olá! Quero visitar a unidade da Cães & Cia em Lauro de Freitas. Podem me informar o horário e uma referência para chegar?'
   };
   const query = new URLSearchParams(location.search);
   const attribution = Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>query.has(k)).map(k=>[k,(query.get(k)||'').replace(/[<>\n\r\x00-\x1F]/g,'').slice(0,100)]));
