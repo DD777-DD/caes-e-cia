@@ -54,8 +54,11 @@
       };
       const reveal = (elements, options = {}) => {
         gsap.utils.toArray(elements).forEach(element => {
+          // A navegacao por ancora e os saltos de scroll nao podem ocultar conteudo.
+          // Mover alguns pixels e seguro; iniciar com opacity:0 nao e.
+          const { opacity: _ignoredOpacity, ...safeOptions } = options;
           gsap.from(element, {
-            y: 32, opacity: 0, duration: .9, ease: 'power3.out', ...options,
+            y: 24, duration: .7, ease: 'power3.out', ...safeOptions,
             scrollTrigger: { trigger: element, start: 'top 91%', once: true }
           });
         });

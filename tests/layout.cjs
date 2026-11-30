@@ -1,0 +1,24 @@
+/* Contratos de regressao para os erros visuais reportados no Caji. */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+
+const css = fs.readFileSync('dist/refinement.css', 'utf8');
+const motion = fs.readFileSync('dist/lauro-motion.js', 'utf8');
+const core = fs.readFileSync('dist/motion-core.js', 'utf8');
+const caji = fs.readFileSync('dist/caji/index.html', 'utf8');
+
+assert.match(css, /\.services \.section-top\{[^}]*position:sticky/,
+  'Somente o texto de apresentacao deve acompanhar o scroll em telas grandes.');
+assert.doesNotMatch(css, /\.motion-ready:not\(\.motion-paused\) \.service/,
+  'Os cartoes nao podem ser fixados/empilhados pelo CSS.');
+assert.doesNotMatch(motion, /pinSpacing|\bpin:\s*true|cards\.slice|gsap\.to\(card,/,
+  'ScrollTrigger nao deve fixar ou tornar transparentes os cartoes.');
+assert.doesNotMatch(motion, /reveal\(['"]\.service['"]/,
+  'Cartoes de servico devem ser visiveis sem depender de gatilhos de revelacao.');
+assert.doesNotMatch(core, /y:\s*32,\s*opacity:\s*0/,
+  'Navegacao por ancora nao deve deixar secoes ocultas.');
+assert.match(caji, /href="#cuidados"/);
+assert.match(caji, /id="cuidados"/);
+assert.match(caji, /refinement\.css\?v=4/,
+  'A nova versao dos estilos deve invalidar o cache antigo.');
+console.log('PASS: cartoes sem empilhamento, texto legivel, ancoras e cache atualizado.');

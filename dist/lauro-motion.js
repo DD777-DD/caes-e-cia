@@ -1,5 +1,5 @@
-/* Lauro: serviços em camadas, faixa contínua e movimento orgânico da marca. */
-window.CaesMotion?.register(({ gsap, ScrollTrigger, ambient, reveal, magnet, cleanups }) => {
+/* Lauro: movimento editorial sem sobreposicoes ou perda de legibilidade. */
+window.CaesMotion?.register(({ gsap, ambient, reveal, magnet, cleanups }) => {
   const compact = matchMedia('(max-width: 850px)').matches;
   gsap.from('.hero-copy > *', { y: 30, opacity: 0, duration: .9, stagger: .085, ease: 'power3.out' });
   gsap.from('.logo-stage', { scale: .84, opacity: 0, duration: 1.2, ease: 'power3.out', delay: .15 });
@@ -37,31 +37,14 @@ window.CaesMotion?.register(({ gsap, ScrollTrigger, ambient, reveal, magnet, cle
   }
 
   reveal('.about-grid > div, .services .section-top > *, .relationship-grid > div:last-child, .location-copy, .address-card, .final-section .wrap');
-  reveal('.service', { y: 48, duration: 1, scale: .97 });
   gsap.utils.toArray('.service').forEach((card, index) => {
-    gsap.fromTo(card.querySelector('.service-illustration'), { scale: .8, rotation: index === 1 ? -6 : 6 }, {
-      scale: 1, rotation: 0, ease: 'none',
-      scrollTrigger: { trigger: card, start: 'top 95%', end: 'top 45%', scrub: .6 }
+    // Os cartoes permanecem legiveis desde o primeiro frame.
+    // Apenas a ilustracao recebe uma entrada breve e reversivel.
+    gsap.fromTo(card.querySelector('.service-illustration'), { scale: .88, rotation: index === 1 ? -5 : 5 }, {
+      scale: 1, rotation: 0, duration: .7, ease: 'power2.out',
+      scrollTrigger: { trigger: card, start: 'top 90%', once: true }
     });
   });
-  const stacking = gsap.matchMedia();
-  stacking.add('(min-width: 1024px) and (min-height: 650px)', () => {
-    const grid = document.querySelector('.services-grid');
-    const title = document.querySelector('.services .section-top');
-    ScrollTrigger.create({
-      trigger: title, start: 'top 150px',
-      end: () => `+=${Math.max(0, grid.offsetHeight - title.offsetHeight - 48)}`,
-      pin: true, pinSpacing: false, invalidateOnRefresh: true
-    });
-    const cards = gsap.utils.toArray('.service');
-    cards.slice(0, -1).forEach((card, index) => {
-      gsap.to(card, {
-        scale: .94, opacity: .35, transformOrigin: 'center top', ease: 'none',
-        scrollTrigger: { trigger: cards[index + 1], start: 'top 70%', end: 'top 185px', scrub: .6 }
-      });
-    });
-  });
-  cleanups.push(() => stacking.revert());
 
   const talk = document.querySelector('.talk-art');
   if (talk) {

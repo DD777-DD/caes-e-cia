@@ -18,7 +18,7 @@ window.CaesMotion?.register(({ gsap, on, ambient, reveal, magnet, fine }) => {
   reveal('.unit-story-grid > div, .unit-facts .section-top > *, .local-contact-grid > div');
   gsap.utils.toArray('.facts-grid article').forEach((card, index) => {
     gsap.from(card, {
-      y: index === 0 ? 48 : 32, opacity: 0, scale: .96, duration: 1.1, ease: 'power3.out',
+      y: index === 0 ? 36 : 24, scale: .98, duration: .8, ease: 'power3.out',
       scrollTrigger: { trigger: card, start: 'top 90%', once: true }
     });
     gsap.fromTo(card.querySelector('svg'), { scale: .8, rotation: -5 }, {
