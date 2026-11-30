@@ -36,7 +36,7 @@ window.CaesMotion?.register(({ gsap, ambient, reveal, magnet, cleanups }) => {
     });
   }
 
-  reveal('.about-grid > div, .services .section-top > *, .relationship-grid > div:last-child, .location-copy, .address-card, .final-section .wrap');
+  reveal('.about-grid > div, .store-gallery .store-photo, .services .section-top > *, .relationship-grid > div:last-child, .location-copy, .address-card, .final-section .wrap');
   gsap.utils.toArray('.service').forEach((card, index) => {
     // Os cartoes permanecem legiveis desde o primeiro frame.
     // Apenas a ilustracao recebe uma entrada breve e reversivel.
@@ -53,9 +53,5 @@ window.CaesMotion?.register(({ gsap, ambient, reveal, magnet, cleanups }) => {
       .to('.bubble-main', { y: -8, rotation: -6, duration: 3.2, ease: 'sine.inOut' }, 0)
       .to('.bubble-small', { y: 5, rotation: 7, duration: 2.8, ease: 'sine.inOut' }, 0));
   }
-  gsap.fromTo('.big-pin', { y: 20, scale: .8 }, {
-    y: -6, scale: 1, ease: 'none',
-    scrollTrigger: { trigger: '.location-art', start: 'top 95%', end: 'bottom 45%', scrub: .6 }
-  });
   magnet('.button');
 });
