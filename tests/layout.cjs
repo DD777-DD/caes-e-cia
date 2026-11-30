@@ -40,6 +40,8 @@ for (const token of ['.hero{', '.about{', '.services{', '.relationship{', '.loca
 }
 assert.match(css, /mask:url\("\/assets\/whatsapp-mark\.svg"\)/,
   'O icone de WhatsApp deve usar a silhueta reconhecivel.');
+assert.match(css, /--pet-golden-base:61\.8%/);
+assert.match(css, /--pet-golden-secondary:85\.4%/);
 assert.ok(fs.statSync('dist/assets/whatsapp-mark.svg').size > 700,
   'O vetor do WhatsApp deve estar presente.');
 assert.match(css, /\.motion-paused \.hero:before/,

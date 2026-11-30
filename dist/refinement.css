@@ -342,15 +342,20 @@ html:has(body.motion-paused){scroll-behavior:auto}
 .services,.about,.relationship,.location,.unit-choice,.unit-story,.unit-facts,.local-contact{scroll-margin-top:120px}
 
 /* Atmosfera de marca: gradientes multicamadas em vez de planos brancos.
+   Hierarquia cromática inspirada nas subdivisões da proporção áurea:
+   61,8% base clara, 23,6% verde-azulado, 14,6% calor dourado.
+   A distribuição é visual, não uma contagem rígida de pixels.
    A profundidade se movimenta apenas na abertura, sem controlar o scroll. */
 :root{
   --pet-light:#fff7e7;
   --pet-teal:#c7e4df;
   --pet-amber:#f2ca87;
   --pet-apricot:#f1cfb9;
+  --pet-golden-base:61.8%;
+  --pet-golden-secondary:85.4%;
 }
 body,.portal-page{
-  background:linear-gradient(160deg,#f8f0df 0%,#e5f0e9 45%,#f5e5d0 100%);
+  background:linear-gradient(160deg,var(--pet-light),#e9f1e8 var(--pet-golden-base),var(--pet-teal) var(--pet-golden-secondary),var(--pet-amber));
 }
 .hero,.portal-hero,.unit-hero{position:relative;isolation:isolate;overflow:hidden}
 .hero{
@@ -358,7 +363,7 @@ body,.portal-page{
     radial-gradient(ellipse 60% 80% at 83% 34%,#f6c873a6 0%,transparent 77%),
     radial-gradient(ellipse 48% 57% at 100% 93%,#9fcfce9c 0%,transparent 80%),
     radial-gradient(ellipse 52% 65% at 9% 7%,#e3edccad 0%,transparent 78%),
-    linear-gradient(138deg,#fff9ee 9%,#f7e9d1 54%,#d6eae5 100%);
+    linear-gradient(138deg,var(--pet-light),#f7e9d1 var(--pet-golden-base),var(--pet-teal) var(--pet-golden-secondary),#e9d1ab);
 }
 .hero:before,.unit-hero:before,.portal-hero:after{
   content:"";position:absolute;z-index:-1;pointer-events:none;inset:-16%;
@@ -392,7 +397,7 @@ body,.portal-page{
 .portal-hero{
   background:radial-gradient(ellipse 62% 75% at 85% 28%,#f3c676b3,transparent 83%),
              radial-gradient(ellipse 56% 72% at 100% 100%,#9fcecb9c,transparent 85%),
-             linear-gradient(145deg,#fff7e8,#f3e4ce 60%,#cce6e1);
+             linear-gradient(145deg,var(--pet-light),#f3e4ce var(--pet-golden-base),var(--pet-teal) var(--pet-golden-secondary),#e9d3ab);
 }
 .unit-choice{
   background:radial-gradient(ellipse 66% 68% at 98% 6%,#c5e2dcd1,transparent 88%),
@@ -401,7 +406,7 @@ body,.portal-page{
 .unit-hero{
   background:radial-gradient(ellipse 68% 72% at 93% 44%,#e7c075bd,transparent 82%),
              radial-gradient(ellipse 42% 80% at 0% 97%,#b4d9d5a1,transparent 88%),
-             linear-gradient(150deg,#faf1e1,#e8eee5 57%,#c9e3e0);
+             linear-gradient(150deg,var(--pet-light),#e8eee5 var(--pet-golden-base),var(--pet-teal) var(--pet-golden-secondary),#e9cb94);
 }
 .unit-story{
   background:radial-gradient(ellipse 65% 75% at 91% 15%,#c0dfd6b8,transparent 86%),
