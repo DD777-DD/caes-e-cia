@@ -340,3 +340,128 @@ h3{font-weight:600}
 html:has(body.motion-paused){scroll-behavior:auto}
 .motion-paused .button,.motion-paused .unit-card{transition:none}
 .services,.about,.relationship,.location,.unit-choice,.unit-story,.unit-facts,.local-contact{scroll-margin-top:120px}
+
+/* Atmosfera de marca: gradientes multicamadas em vez de planos brancos.
+   A profundidade se movimenta apenas na abertura, sem controlar o scroll. */
+:root{
+  --pet-light:#fff7e7;
+  --pet-teal:#c7e4df;
+  --pet-amber:#f2ca87;
+  --pet-apricot:#f1cfb9;
+}
+body,.portal-page{
+  background:linear-gradient(160deg,#f8f0df 0%,#e5f0e9 45%,#f5e5d0 100%);
+}
+.hero,.portal-hero,.unit-hero{position:relative;isolation:isolate;overflow:hidden}
+.hero{
+  background:
+    radial-gradient(ellipse 60% 80% at 83% 34%,#f6c873a6 0%,transparent 77%),
+    radial-gradient(ellipse 48% 57% at 100% 93%,#9fcfce9c 0%,transparent 80%),
+    radial-gradient(ellipse 52% 65% at 9% 7%,#e3edccad 0%,transparent 78%),
+    linear-gradient(138deg,#fff9ee 9%,#f7e9d1 54%,#d6eae5 100%);
+}
+.hero:before,.unit-hero:before,.portal-hero:after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;inset:-16%;
+  background:radial-gradient(ellipse 34% 42% at 76% 29%,#fffbd49c 0%,transparent 100%),
+             radial-gradient(ellipse 32% 36% at 18% 86%,#b6dbda80 0%,transparent 100%);
+  animation:pet-atmosphere 24s ease-in-out infinite alternate;
+}
+.about{
+  background:radial-gradient(ellipse 62% 52% at 95% 12%,#d9e9e0b5,transparent 82%),
+             radial-gradient(ellipse 55% 65% at 0% 91%,#f8d9ae88,transparent 85%),
+             linear-gradient(155deg,#faf1e1,#f0f4eb 54%,#e6efeb);
+}
+.services{
+  background:radial-gradient(ellipse 48% 62% at 0% 40%,#f7d8a56b,transparent 95%),
+             radial-gradient(ellipse 70% 50% at 100% 100%,#b7d9d3aa,transparent 88%),
+             linear-gradient(150deg,#daeae6 0%,#eef1e9 47%,#d2e6e5 100%);
+}
+.relationship{
+  background:radial-gradient(ellipse 65% 60% at 80% 5%,#c6e4e0a8,transparent 87%),
+             linear-gradient(125deg,#e8f0e9,#fff1de 60%,#f3dfcb);
+}
+.location{
+  background:radial-gradient(ellipse 66% 58% at 10% 25%,#f2c98582,transparent 90%),
+             radial-gradient(ellipse 52% 64% at 95% 90%,#b5d9d6b5,transparent 86%),
+             linear-gradient(140deg,#f8ead5,#dbe9e3);
+}
+.final-section{
+  background:radial-gradient(ellipse 52% 90% at 100% 0%,#ffe6ad9c,transparent 85%),
+             linear-gradient(115deg,#f0c77d 0%,#e8b267 59%,#dba179 100%);
+}
+.portal-hero{
+  background:radial-gradient(ellipse 62% 75% at 85% 28%,#f3c676b3,transparent 83%),
+             radial-gradient(ellipse 56% 72% at 100% 100%,#9fcecb9c,transparent 85%),
+             linear-gradient(145deg,#fff7e8,#f3e4ce 60%,#cce6e1);
+}
+.unit-choice{
+  background:radial-gradient(ellipse 66% 68% at 98% 6%,#c5e2dcd1,transparent 88%),
+             linear-gradient(155deg,#f4e5cc,#f8efe0 40%,#e1eeeb);
+}
+.unit-hero{
+  background:radial-gradient(ellipse 68% 72% at 93% 44%,#e7c075bd,transparent 82%),
+             radial-gradient(ellipse 42% 80% at 0% 97%,#b4d9d5a1,transparent 88%),
+             linear-gradient(150deg,#faf1e1,#e8eee5 57%,#c9e3e0);
+}
+.unit-story{
+  background:radial-gradient(ellipse 65% 75% at 91% 15%,#c0dfd6b8,transparent 86%),
+             linear-gradient(145deg,#f9efd9,#f1e6d3 58%,#e9f1e8);
+}
+.unit-facts{
+  background:radial-gradient(ellipse 65% 90% at 90% 10%,#155e6999,transparent 82%),
+             linear-gradient(145deg,#103c4b,#0f4a51 55%,#174759);
+}
+.local-contact{
+  background:radial-gradient(ellipse 53% 67% at 10% 0%,#f6d6a8a6,transparent 85%),
+             linear-gradient(135deg,#f6e8d0,#deebe4);
+}
+/* Verde confiável do canal, desenho nítido do símbolo e área de toque ampla. */
+.button[data-wa]{
+  background:linear-gradient(120deg,#075c6d 0%,#076878 48%,#087b69 100%);
+  border-color:#147a7f;color:#fff;
+  box-shadow:inset 0 1px 0 #ffffff33,0 9px 24px -19px #004d5666;
+}
+.button[data-wa]:hover{background:linear-gradient(120deg,#064b61,#05616a 55%,#066450)}
+.button[data-wa]>.icon:first-child,.whatsapp-float>.icon{
+  display:block;flex:none;fill:transparent;stroke:transparent;color:transparent;
+  background-color:#fff;
+  -webkit-mask:url("/assets/whatsapp-mark.svg") center / contain no-repeat;
+  mask:url("/assets/whatsapp-mark.svg") center / contain no-repeat;
+}
+.button[data-wa]>.icon:first-child{width:22px;height:22px}
+.header-cta[data-wa]>.icon:first-child{width:24px;height:24px}
+.whatsapp-float{
+  min-height:62px;padding:13px 19px;gap:11px;
+  border:1px solid #a9e6d7;
+  background:radial-gradient(circle at 17% 6%,#32b89d 0%,transparent 45%),
+             linear-gradient(115deg,#08775e 0%,#00654d 100%);
+  color:#fff;box-shadow:0 14px 38px -18px #005a4977,inset 0 1px 0 #ffffff4d;
+  transition:background .35s ease,transform .35s var(--motion-ease),box-shadow .35s ease;
+}
+.whatsapp-float:hover{
+  background:linear-gradient(115deg,#0b8065,#075e4b);
+  transform:translateY(-3px);
+  box-shadow:0 20px 38px -18px #005a4999,inset 0 1px 0 #ffffff40;
+}
+.whatsapp-float>.icon{width:26px;height:26px}
+.whatsapp-float>span{font-weight:700;font-size:14px;letter-spacing:-.012em}
+.whatsapp-float:focus-visible,.button[data-wa]:focus-visible{
+  outline:3px solid #9a421d;outline-offset:4px;
+}
+@keyframes pet-atmosphere{
+  from{transform:translate3d(-1%,1%,0) scale(1)}
+  to{transform:translate3d(3%,-2%,0) scale(1.08)}
+}
+@media(max-width:850px){
+  .hero:before,.portal-hero:after,.unit-hero:before{animation:none}
+  .whatsapp-float{width:60px;height:60px;min-height:60px;padding:0;border-radius:50%}
+  .whatsapp-float>.icon{width:28px;height:28px}
+}
+.motion-paused .hero:before,.motion-paused .portal-hero:after,
+.motion-paused .unit-hero:before,.tab-hidden .hero:before,
+.tab-hidden .portal-hero:after,.tab-hidden .unit-hero:before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+  .hero:before,.portal-hero:after,.unit-hero:before{animation:none}
+  .whatsapp-float{transition:none}
+  .whatsapp-float:hover{transform:none}
+}
