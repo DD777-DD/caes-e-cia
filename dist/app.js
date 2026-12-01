@@ -2,16 +2,25 @@
   'use strict';
   const simoesFilho=document.body?.classList?.contains('simoes-page')||false;
   const phone=simoesFilho?'5571981544651':'5571981866867';
+  const offerMessages={
+    oferta_dominium:'Olá! Vi a oferta de dezembro da ração Dominium Premium 15 kg por R$ 89,90 e gostaria de confirmar a disponibilidade e as condições.',
+    oferta_banho:'Olá! Vi a oferta de dezembro de banho e tosa com hidratação e escovação dental grátis. Podem confirmar as condições e os horários?',
+    oferta_consulta:'Olá! Vi a consulta veterinária em oferta por R$ 100,00 durante dezembro. Podem confirmar disponibilidade, horários e condições?'
+  };
   const messages = simoesFilho?{
     geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade de Simões Filho.',
     produtos:'Olá! Gostaria de conhecer os produtos e serviços disponíveis na unidade de Simões Filho.',
-    visita:'Olá! Quero visitar a Cães & Cia de Simões Filho. Podem confirmar o horário e uma referência para chegar?'
+    visita:'Olá! Quero visitar a Cães & Cia de Simões Filho. Podem confirmar o horário e uma referência para chegar?',
+    ...offerMessages,
+    oferta_finotrato10:'Olá! Vi a oferta exclusiva de dezembro da Finotrato Prime 10 kg por R$ 125,00 em Simões Filho. Podem confirmar disponibilidade e condições?',
+    oferta_finotrato15:'Olá! Vi a oferta exclusiva de dezembro da Finotrato Prime 15 kg por R$ 199,90 em Simões Filho. Podem confirmar disponibilidade e condições?'
   }:{
     geral:'Olá! Conheci a Cães & Cia pelo site e gostaria de saber mais sobre a unidade de Lauro de Freitas.',
     banho:'Olá! Vi o serviço de banho e tosa no site da Cães & Cia e gostaria de mais informações.',
     consultorio:'Olá! Gostaria de saber mais sobre o atendimento veterinário aos sábados.',
     produtos:'Olá! Gostaria de conhecer os produtos e acessórios disponíveis na unidade de Lauro de Freitas.',
-    visita:'Olá! Quero visitar a unidade da Cães & Cia em Lauro de Freitas. Podem me informar o horário e uma referência para chegar?'
+    visita:'Olá! Quero visitar a unidade da Cães & Cia em Lauro de Freitas. Podem me informar o horário e uma referência para chegar?',
+    ...offerMessages
   };
   const query = new URLSearchParams(location.search);
   const attribution = Object.fromEntries(['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].filter(k=>query.has(k)).map(k=>[k,(query.get(k)||'').replace(/[<>\n\r\x00-\x1F]/g,'').slice(0,100)]));

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node tests/analytics.cjs && node tests/motion.cjs && node tests/layout.cjs",
-    "check": "node --check dist/app.js && node --check dist/interactions.js && node --check dist/motion-core.js && node --check dist/mascot-greeting.js && node --check dist/portal-motion.js && node --check dist/lauro-motion.js && node --check dist/simoes-motion.js && node --check dist/unit-navigation.js && node --check dist/analytics-config.js && node --check scripts/build.mjs"
+    "test": "node tests/analytics.cjs && node tests/motion.cjs && node tests/layout.cjs && node tests/campaign.cjs",
+    "check": "node --check dist/app.js && node --check dist/december-campaign.js && node --check dist/interactions.js && node --check dist/motion-core.js && node --check dist/mascot-greeting.js && node --check dist/portal-motion.js && node --check dist/lauro-motion.js && node --check dist/simoes-motion.js && node --check dist/unit-navigation.js && node --check dist/analytics-config.js && node --check scripts/build.mjs"
   }
 }
