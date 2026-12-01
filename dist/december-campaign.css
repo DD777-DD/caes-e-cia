@@ -1,0 +1,71 @@
+/* Campanha de dezembro — linguagem editorial, sem sobrepor a identidade da Cães & Cia. */
+.december-offers,.december-home,.december-promo-link{display:none!important}
+.december-2026-live .december-offers{display:block!important}
+.december-2026-live .december-home{display:block!important}
+.december-2026-live .december-promo-link{display:inline-flex!important}
+.december-promo-link{align-items:center;gap:10px;margin-top:26px;padding:12px 0;color:var(--ink);font-size:14px;font-weight:650;line-height:1.4;text-underline-offset:5px}
+.december-promo-link:before{content:'';display:block;width:9px;height:9px;flex:none;background:#ba7123;border-radius:50%;box-shadow:0 0 0 6px #ba71231c}
+.december-offers{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse 62% 70% at 0 0,#f0be7385,transparent 85%),radial-gradient(ellipse 55% 67% at 100% 100%,#9ccdc69c,transparent 85%),linear-gradient(137deg,#f7ecdc 0%,#e5efe9 61.8%,#d5e6e3 100%)}
+.december-offers:before{content:'';position:absolute;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(circle at 78% 17%,#ffffff55 0%,transparent 37%);transform:rotate(-8deg)}
+.campaign-heading{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:38px}
+.campaign-heading h2{font-size:clamp(37px,4vw,59px);max-width:740px;margin:15px 0 0;line-height:1.04}
+.campaign-heading h2 em{color:#a25123}
+.campaign-heading p{max-width:330px;margin:0 0 5px;color:#3b5960;font-size:16px;line-height:1.7}
+.campaign-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.14em;line-height:1.5;color:#7b4523}
+.campaign-eyebrow:before{content:'';width:30px;height:3px;background:linear-gradient(90deg,#e3af40 0 61.8%,#0a6074 61.8%);border-radius:4px;flex:none}
+.offer-grid{display:grid;gap:18px;min-width:0}
+.offer-grid--caji{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+.offer-grid--caji .offer-card:first-child{grid-row:span 2;display:flex;flex-direction:column;padding:26px}
+.offer-grid--caji .offer-card:first-child .offer-poster{width:min(100%,235px);height:auto;aspect-ratio:184 / 219;align-self:center;margin-block:4px 14px}
+.offer-grid--caji .offer-card:first-child .offer-copy{width:100%}
+.offer-grid--exclusive{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:18px}
+.offer-grid--shared{grid-template-columns:repeat(3,minmax(0,1fr))}
+.offer-grid--shared .offer-card{padding:20px;gap:14px;align-items:flex-start}
+.offer-grid--shared .offer-poster{flex-basis:118px;width:118px}
+.offer-grid--shared .offer-price strong{font-size:27px}
+.offer-grid--shared .offer-copy h3{font-size:20px}
+.offer-card{display:flex;align-items:center;gap:22px;min-width:0;padding:24px;background:#fffaf3;border:1px solid #ffffffc9;border-radius:25px;box-shadow:inset 0 0 0 5px #e4d7c23b,0 18px 40px -34px #174a4c7a;transition:transform .55s var(--motion-ease),box-shadow .55s var(--motion-ease)}
+.offer-card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 5px #e4d7c23b,0 23px 42px -33px #174a4c86}
+.offer-card--exclusive{background:#123f50;color:#fffaf1;border-color:#3b6873;box-shadow:inset 0 0 0 5px #ffffff0c,0 18px 40px -34px #062b397a}
+.offer-card--exclusive .offer-caption,.offer-card--exclusive .offer-old{color:#c6d9d9}
+.offer-card--exclusive .offer-price strong{color:#ffca61}
+.offer-card--exclusive .offer-link{color:#fffaf1;border-color:#ffffff54}
+.offer-card--exclusive .offer-label{color:#f8cd78}
+.offer-poster{display:block;flex:0 0 150px;width:150px;aspect-ratio:184 / 219;border-radius:13px;background-color:#f6eddd;background-image:url('/assets/ofertas-dezembro-2026.png');background-repeat:no-repeat;background-size:500% auto;background-position:var(--poster-x) var(--poster-y);box-shadow:0 9px 20px -13px #102f4666;border:1px solid #ffffff55}
+.offer-poster--finotrato10{--poster-x:0%;--poster-y:0%}
+.offer-poster--finotrato15{--poster-x:25%;--poster-y:0%}
+.offer-poster--dominium{--poster-x:50%;--poster-y:0%}
+.offer-poster--banho{--poster-x:75%;--poster-y:0%}
+.offer-poster--consulta{--poster-x:75%;--poster-y:96%}
+.offer-copy{min-width:0;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.offer-label{color:#8b522c;font-size:10px;letter-spacing:.11em;line-height:1.5;font-weight:750;text-transform:uppercase}
+.offer-copy h3{margin:12px 0 8px;font-size:clamp(23px,2vw,31px);letter-spacing:-.038em;line-height:1.13}
+.offer-caption{font-size:14px;line-height:1.5;margin:0 0 17px;color:#3e5960}
+.offer-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:auto 0 18px}
+.offer-old{font-size:13px;line-height:1.5;text-decoration:line-through;color:#63777d}
+.offer-price strong{font-size:clamp(29px,2.8vw,39px);font-weight:750;letter-spacing:-.05em;line-height:1.1;color:#005c75;white-space:nowrap}
+.offer-price .offer-old{width:100%}
+.offer-free{display:block;color:#00617a;font-size:clamp(24px,2.5vw,35px);font-weight:750;letter-spacing:-.045em;line-height:1.12;margin:3px 0 17px}
+.offer-link{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #0e53655c;color:#103f52;font-size:13px;line-height:1.4;font-weight:700;text-decoration:none;transition:color .4s var(--motion-ease)}
+.offer-link:hover{color:#a75221}
+.campaign-note{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:24px;font-size:13px;line-height:1.65;color:#3e5d60}
+.campaign-note p{margin:0;max-width:800px}
+.campaign-note a{font-weight:700;text-underline-offset:3px}
+.campaign-block-title{margin:32px 0 18px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:#174e5b}
+.campaign-block-title:after{content:'';height:1px;flex:1;background:#aac9c3}
+.december-home{background:linear-gradient(112deg,#113c4c 0%,#145a60 61.8%,#206b64 100%);color:#fffaf1;padding-block:clamp(66px,8vw,106px)}
+.december-home .campaign-eyebrow{color:#ffce74}
+.december-home .campaign-heading{margin-bottom:0}
+.december-home .campaign-heading h2{font-size:clamp(35px,3.9vw,55px)}
+.december-home .campaign-heading h2 em{color:#f5c776}
+.december-home .campaign-heading p{color:#dbebeb}
+.campaign-paths{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:36px}
+.campaign-path{display:flex;flex-direction:column;gap:10px;justify-content:center;min-height:150px;padding:24px 30px;border-radius:19px;text-decoration:none;background:#fffaf1;color:#133e4c;box-shadow:inset 0 0 0 5px #e8ddcb88;transition:transform .55s var(--motion-ease)}
+.campaign-path:last-child{background:#f3c672}
+.campaign-path:hover{transform:translateY(-3px)}
+.campaign-path strong{font-size:clamp(20px,2.2vw,29px);line-height:1.15;letter-spacing:-.04em}
+.campaign-path span{font-size:14px;line-height:1.5;color:#3b5d60}
+@media(max-width:1050px){.offer-grid--shared{grid-template-columns:1fr}.offer-grid--shared .offer-poster{flex-basis:145px;width:145px}.offer-grid--shared .offer-copy h3{font-size:25px}.offer-grid--caji{grid-template-columns:1fr 1fr;grid-template-rows:auto}.offer-grid--caji .offer-card:first-child{grid-row:auto;grid-column:1/-1;flex-direction:row}.offer-grid--caji .offer-card:first-child .offer-poster{width:150px;align-self:auto;margin:0}.offer-grid--caji .offer-card:first-child .offer-copy{width:auto}}
+@media(max-width:750px){.campaign-heading{display:block}.campaign-heading p{margin-top:18px}.offer-grid--caji,.offer-grid--exclusive,.campaign-paths{grid-template-columns:1fr}.offer-grid--caji .offer-card:first-child{grid-column:auto}.offer-grid{gap:14px}.offer-card,.offer-grid--caji .offer-card:first-child{padding:20px;gap:18px}.offer-poster,.offer-grid--caji .offer-card:first-child .offer-poster{flex-basis:122px;width:122px}.campaign-note{margin-top:20px}.campaign-path{min-height:126px}}
+@media(max-width:430px){.campaign-heading h2{font-size:36px}.campaign-eyebrow{font-size:11px;letter-spacing:.09em}.offer-card,.offer-grid--shared .offer-card{padding:16px;gap:12px;border-radius:19px}.offer-poster,.offer-grid--caji .offer-card:first-child .offer-poster,.offer-grid--shared .offer-poster{flex-basis:96px;width:96px;border-radius:9px}.offer-copy h3,.offer-grid--shared .offer-copy h3{font-size:21px;margin:7px 0}.offer-label{font-size:9px}.offer-caption{font-size:13px;margin-bottom:10px}.offer-price strong,.offer-grid--shared .offer-price strong{font-size:29px}.offer-price{margin-bottom:9px}.offer-free{font-size:25px}.offer-link{font-size:12px}.campaign-path{padding:22px}}
+@media(prefers-reduced-motion:reduce){.offer-card,.campaign-path{transition:none}.offer-card:hover,.campaign-path:hover{transform:none}}
